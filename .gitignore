@@ -1,0 +1,15 @@
+# IntelliJ IDEA project settings and build output
+.idea/
+*.iml
+out/
+
+# Maven build output
+target/
+
+# TestNG and Allure output
+test-output/
+allure-results/
+allure-report/
+
+# macOS folder metadata
+.DS_Store
