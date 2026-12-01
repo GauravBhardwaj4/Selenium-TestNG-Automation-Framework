@@ -3,6 +3,7 @@
 <suite name="SDET Automation Suite">
     <test name="Smoke Tests">
         <classes>
+            <class name="com.sdet.tests.HomepageTest"/>
         </classes>
     </test>
 </suite>
