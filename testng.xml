@@ -3,7 +3,7 @@
 <suite name="SDET Automation Suite">
     <test name="Smoke Tests">
         <classes>
-            <class name="com.sdet.tests.HomepageTest"/>
+            <class name="com.saucedemo.tests.LoginpageTest"/>
         </classes>
     </test>
 </suite>
