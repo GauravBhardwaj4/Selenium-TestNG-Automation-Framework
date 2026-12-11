@@ -65,7 +65,8 @@ public class LoginPage {
         if (cart.isDisplayed()){
             System.out.println("Login Successful");
         }
-        else {
+        else
+        {
             System.out.println("Login Failed");
         }
     }
