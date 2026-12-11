@@ -6,7 +6,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 public class BaseTest {
-    // Class level
+
     protected WebDriver driver;
 
     @BeforeMethod
