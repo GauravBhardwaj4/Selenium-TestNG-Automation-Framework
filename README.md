@@ -1,284 +1,235 @@
 # Selenium TestNG Automation Framework
 
 ![Java](https://img.shields.io/badge/Java-21-orange)
-![Selenium](https://img.shields.io/badge/Selenium-WebDriver-43B02A)
-![TestNG](https://img.shields.io/badge/TestNG-Testing-red)
-![Maven](https://img.shields.io/badge/Maven-Build%20Tool-C71A36)
-![Allure](https://img.shields.io/badge/Reporting-Allure-purple)
-![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF)
-![License](https://img.shields.io/badge/License-MIT-blue)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![Selenium](https://img.shields.io/badge/Selenium-4.52.0-43B02A)
+![TestNG](https://img.shields.io/badge/TestNG-7.12.0-red)
+![Maven](https://img.shields.io/badge/Build-Maven-C71A36)
+![Chrome Tests](https://img.shields.io/badge/Chrome_Tests-5%2F5_Passed-brightgreen)
+![Status](https://img.shields.io/badge/Status-In_Development-yellow)
 
 ## 📖 Project Overview
 
-An enterprise-style web UI automation framework developed from scratch using Java, Selenium WebDriver, TestNG, and Maven.
+An enterprise-style web UI automation framework developed from scratch using Java, Selenium WebDriver, TestNG and Maven. The project demonstrates practical SDET skills through reusable framework components, object-oriented programming, data-driven testing and browser-independent test scripts.
 
-This project aims to deliver a scalable, reusable, maintainable, and reliable test automation solution by incorporating software engineering principles, automation design patterns, intelligent test data management, comprehensive reporting, and continuous integration.
-
-The framework automates functional test scenarios for a practice e-commerce application, demonstrating practical SDET and test automation engineering skills.
+The framework currently automates authentication scenarios for SauceDemo and is being developed incrementally toward configurable cross-browser execution, comprehensive reporting and continuous integration.
 
 ## 🎯 Project Objectives
 
-- Build a structured UI automation framework from scratch.
-- Automate 26 published e-commerce test scenarios.
-- Implement the Page Object Model design pattern.
-- Apply object-oriented programming and SOLID principles.
-- Develop reusable framework components.
-- Support data-driven and cross-browser testing.
-- Enable thread-safe parallel execution.
-- Generate interactive Allure Reports.
-- Integrate automated testing with GitHub Actions.
-- Ensure test independence, reliability, and maintainability.
+- Build a maintainable and reusable UI automation framework.
+- Implement Page Object Model (POM) using Selenium PageFactory.
+- Apply OOP, separation of concerns and appropriate design patterns.
+- Centralize browser creation and lifecycle management.
+- Support positive, negative and data-driven testing.
+- Expand coverage to inventory, cart and checkout workflows.
+- Introduce configuration management, reporting and CI/CD.
 
-## 🌐 Application Under Test (AUT)
+## 🌐 Application Under Test
 
 | Details | Information |
 |---|---|
-| Application | Automation Exercise |
+| Application | SauceDemo (Swag Labs) |
 | Domain | E-commerce |
-| Application URL | [automationexercise.com](https://automationexercise.com/) |
-| Official Test Cases | [View Test Cases](https://automationexercise.com/test_cases) |
-| Testing Scope | Web UI Automation |
-| Target Test Scenarios | 26 |
-
-Automation Exercise is a practice e-commerce application designed for developing and improving software testing and automation skills.
+| URL | [saucedemo.com](https://www.saucedemo.com/) |
+| Testing scope | Web UI automation |
+| Current coverage | Homepage and authentication |
+| Planned coverage | Inventory, cart and checkout |
 
 ## 🛠️ Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Java 21 LTS | Programming language |
-| Selenium WebDriver | Browser automation |
-| TestNG | Test execution, assertions and lifecycle management |
-| Apache Maven | Build and dependency management |
-| Maven Surefire | Automated test execution |
-| Allure Reports | Interactive test reporting and failure diagnostics |
-| Log4j2 | Structured framework logging |
-| Selenium Manager | Browser driver management |
-| TestNG DataProvider | Data-driven testing |
-| Java Properties | Configuration management |
-| Git | Version control |
-| GitHub Actions | Continuous integration |
-| IntelliJ IDEA | Development environment |
+| Technology | Purpose | Status |
+|---|---|---|
+| Java 21 | Programming language | Implemented |
+| Selenium WebDriver 4.52.0 | Browser automation | Implemented |
+| TestNG 7.12.0 | Execution, assertions and lifecycle | Implemented |
+| Apache Maven | Dependency and build management | Implemented |
+| Selenium PageFactory | Page object initialization | Implemented |
+| TestNG DataProvider | Parameterized testing | Implemented |
+| Selenium Manager | Browser driver management | Used by Selenium |
+| Git and GitHub | Version control | In use |
+| IntelliJ IDEA | Development environment | In use |
+| Java Properties | Configuration management | Planned |
+| Allure Reports | Test reporting | Planned |
+| Log4j2 | Structured logging | Planned |
+| GitHub Actions | Continuous integration | Planned |
+
+## ✨ Implemented Framework Features
+
+- Page Object Model with private WebElements and `@FindBy` locators.
+- PageFactory initialization and reusable login methods.
+- Positive and negative authentication tests with exact error-message assertions.
+- External TestNG DataProvider using `Object[][]`.
+- Reusable BaseTest with inherited `@BeforeMethod` and `@AfterMethod` lifecycle methods.
+- Centralized DriverFactory supporting Chrome, Firefox and Edge initialization.
+- Static factory method returning the WebDriver interface.
+- IllegalArgumentException for unsupported browser names.
+- Browser maximization, implicit wait configuration and session cleanup.
+- Independent browser initialization for each test invocation during sequential execution.
 
 ## 🧪 Test Automation Coverage
 
-| Test Case ID | Test Scenario | Status |
-|---|---|---|
-| TC01 | User registration | ⏳ Planned |
-| TC02 | Successful login | ⏳ Planned |
-| TC03 | Invalid login | ⏳ Planned |
-| TC04 | User logout | ⏳ Planned |
-| TC05 | Registration with an existing email | ⏳ Planned |
-| TC06 | Contact form submission | ⏳ Planned |
-| TC07 | Test cases page navigation | ⏳ Planned |
-| TC08 | Product listing and product details | ⏳ Planned |
-| TC09 | Product search | ⏳ Planned |
-| TC10 | Homepage subscription | ⏳ Planned |
-| TC11 | Cart page subscription | ⏳ Planned |
-| TC12 | Add multiple products to cart | ⏳ Planned |
-| TC13 | Cart quantity verification | ⏳ Planned |
-| TC14 | Checkout with registration during checkout | ⏳ Planned |
-| TC15 | Checkout with prior registration | ⏳ Planned |
-| TC16 | Checkout with an existing account | ⏳ Planned |
-| TC17 | Remove products from cart | ⏳ Planned |
-| TC18 | Product category navigation | ⏳ Planned |
-| TC19 | Product brand navigation | ⏳ Planned |
-| TC20 | Search and cart persistence after login | ⏳ Planned |
-| TC21 | Product review submission | ⏳ Planned |
-| TC22 | Add recommended products to cart | ⏳ Planned |
-| TC23 | Checkout address verification | ⏳ Planned |
-| TC24 | Invoice download verification | ⏳ Planned |
-| TC25 | Scroll navigation using arrow button | ⏳ Planned |
-| TC26 | Scroll navigation without arrow button | ⏳ Planned |
+| ID | Scenario | Chrome | Firefox | Edge |
+|---|---|---|---|---|
+| TC01 | Verify homepage title | Passed | Pending | Pending |
+| TC02 | Login with valid credentials | Passed | Pending | Pending |
+| TC03 | Login with invalid password | Passed | Pending | Pending |
+| TC04 | Login with invalid username | Passed | Pending | Pending |
+| TC05 | Login with locked-out user | Passed | Pending | Pending |
 
-### Automation Progress
+### Latest Verified Execution
 
-| Metric | Count |
+**Date:** 12 December 2026  
+**Browser:** Google Chrome  
+**Runner:** IntelliJ IDEA / TestNG
+
+| Metric | Result |
 |---|---:|
-| Total target scenarios | 26 |
-| Automated | 0 |
-| Pending | 26 |
-| Automation coverage | 0% |
-
-## 🔍 Testing Types
-
-- Functional testing
-- Positive testing
-- Negative testing
-- Smoke testing
-- Regression testing
-- End-to-end testing
-- Cross-browser testing
-- Data-driven testing
-
-## ⚙️ Planned Framework Features
-
-### Framework Design
-
-- Page Object Model (POM)
-- Reusable page components
-- Centralized WebDriver factory
-- Browser lifecycle management
-- Environment and configuration management
-- Reusable utility classes
-- Test data models
-
-### Selenium Automation
-
-- Dynamic element handling
-- Explicit wait management
-- Browser actions
-- JavaScript execution where necessary
-- Alert handling
-- File upload and download validation
-- Cross-browser execution
-- Headless browser execution
-
-### TestNG Capabilities
-
-- Test annotations and lifecycle management
-- Test assertions
-- Test groups
-- DataProvider
-- TestNG suite configuration
-- TestNG listeners
-- Parallel test execution
-- ThreadLocal WebDriver management
-
-### Reporting and Diagnostics
-
-- Interactive Allure HTML reports
-- Automatic screenshot attachments on failure
-- Test execution steps
-- Test severity and categorization
-- Test execution timeline
-- Historical execution trends
-- Structured Log4j2 logging
-- Failure analysis and stack traces
-
-### Continuous Integration
-
-- GitHub Actions workflows
-- Automated Maven test execution
-- Headless browser execution
-- Allure report generation
-- Test result and screenshot artifacts
-
-## 🏗️ Proposed Framework Architecture
+| Total test invocations | 5 |
+| Passed | 5 |
+| Failed | 0 |
+| Skipped | 0 |
+| Pass rate | 100% |
+| Process exit code | 0 |
 
 ```text
-           ┌──────────────────────────────┐
-           │      TestNG Test Suites      │
-           └──────────────┬───────────────┘
-                          │
-           ┌──────────────▼───────────────┐
-           │         Test Classes         │
-           └──────────────┬───────────────┘
-                          │
-           ┌──────────────▼───────────────┐
-           │     Page Object Model        │
-           └──────────────┬───────────────┘
-                          │
-           ┌──────────────▼───────────────┐
-           │      Selenium WebDriver      │
-           └──────────────┬───────────────┘
-                          │
-           ┌──────────────▼───────────────┐
-           │     Automation Exercise      │
-           └──────────────────────────────┘
+Chrome Browser Selected
+Expected Title : Swag Labs
+Actual Title : Swag Labs
 
-    Supporting Framework Components
-    ├── WebDriver Factory
-    ├── Configuration Management
-    ├── Test Data Management
-    ├── Reusable Utilities
-    ├── TestNG Listeners
-    ├── Log4j2 Logging
-    └── Allure Reporting
+===============================================
+Default Suite
+Total tests run: 5, Passes: 5, Failures: 0, Skips: 0
+===============================================
 ```
 
-## 📂 Proposed Project Structure
+Excerpt from the latest successful run. The five invocations consist of one homepage test and four data-driven login scenarios. The pass rate represents this run, not total application coverage.
+
+### Browser Compatibility
+
+| Browser | Driver implementation | Execution status |
+|---|---|---|
+| Chrome | ChromeDriver | Verified: 5/5 passed |
+| Firefox | FirefoxDriver | Implemented; execution pending |
+| Edge | EdgeDriver | Implemented; execution pending |
+
+## 🏗️ Framework Architecture
+
+```mermaid
+flowchart TD
+    A[TestNG] --> B[LoginpageTest]
+    B -->|Inherits| C[BaseTest]
+    B -->|Uses| D[LoginPage]
+    B -->|Consumes| E[LoginTestData]
+    C -->|Creates driver through| F[DriverFactory]
+    F --> G[ChromeDriver]
+    F --> H[FirefoxDriver]
+    F --> I[EdgeDriver]
+    D --> J[Selenium WebDriver]
+    G --> J
+    H --> J
+    I --> J
+    J --> K[SauceDemo]
+```
+
+| Component | Responsibility |
+|---|---|
+| DriverFactory | Selects, initializes and returns the requested browser driver |
+| BaseTest | Manages browser setup, configuration and cleanup |
+| LoginPage | Encapsulates page locators and browser interactions |
+| LoginTestData | Supplies login credentials and expected results |
+| LoginpageTest | Executes scenarios and validates actual results |
+
+## 📂 Current Project Structure
 
 ```text
 Selenium-TestNG-Automation-Framework/
-│
-├── .github/
-│   └── workflows/
-│       └── automation.yml
-│
 ├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── com/automationexercise/
-│   │           ├── config/
-│   │           ├── drivers/
-│   │           ├── pages/
-│   │           ├── components/
-│   │           ├── models/
-│   │           └── utils/
-│   │
-│   └── test/
-│       ├── java/
-│       │   └── com/automationexercise/
-│       │       ├── base/
-│       │       ├── listeners/
-│       │       ├── dataproviders/
-│       │       └── tests/
-│       │           ├── authentication/
-│       │           ├── products/
-│       │           ├── cart/
-│       │           ├── checkout/
-│       │           ├── contact/
-│       │           ├── subscription/
-│       │           └── navigation/
-│       │
-│       └── resources/
-│           ├── config/
-│           │   └── config.properties
-│           ├── testdata/
-│           ├── suites/
-│           │   ├── smoke.xml
-│           │   └── regression.xml
-│           ├── allure.properties
-│           └── log4j2.xml
-│
-├── docs/
-├── target/                  # Generated build and test artifacts
+│   ├── main/java/com/saucedemo/
+│   │   ├── driver/
+│   │   │   └── DriverFactory.java
+│   │   └── pages/
+│   │       └── LoginPage.java
+│   └── test/java/com/saucedemo/
+│       ├── base/
+│       │   └── BaseTest.java
+│       ├── testdata/
+│       │   └── LoginTestData.java
+│       └── tests/
+│           └── LoginpageTest.java
 ├── .gitignore
 ├── pom.xml
-├── LICENSE
+├── testng.xml
 └── README.md
 ```
 
-The project structure will evolve incrementally as new framework components are implemented.
+The tree shows the core project files developed so far, rather than an exhaustive repository listing.
 
-## 📐 Design Principles
+## 📐 Design Principles and Java Concepts
 
-- Object-Oriented Programming (OOP)
-- SOLID principles
-- DRY — Don't Repeat Yourself
-- KISS — Keep It Simple
-- YAGNI — You Aren't Gonna Need It
-- Separation of concerns
-- Encapsulation and abstraction
-- Single responsibility
-- Composition over inheritance where appropriate
-- Reusability and maintainability
-- Independent test execution
+| Concept | Practical implementation |
+|---|---|
+| Encapsulation | Private page elements accessed through public page methods |
+| Inheritance | LoginpageTest extends BaseTest |
+| Abstraction | Page methods hide Selenium interaction details |
+| Polymorphism | WebDriver references support different browser implementations |
+| Simple factory pattern | DriverFactory centralizes browser creation |
+| DRY | Shared setup and teardown remove duplicate browser code |
+| Separation of concerns | Separate page, test, data and driver responsibilities |
+| Exception handling | Unsupported browser arguments fail explicitly |
+
+### Browser Lifecycle
+
+For each sequential test invocation, TestNG calls the inherited setup method, which obtains a driver from DriverFactory. The test uses that driver, and the inherited teardown method quits the browser session.
+
+```java
+// BaseTest.java
+protected WebDriver driver;
+
+@BeforeMethod
+public void setUp() {
+    driver = DriverFactory.createDriver("chrome");
+    driver.manage().window().maximize();
+    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+}
+
+@AfterMethod
+public void tearDown() {
+    if (driver != null) {
+        driver.quit();
+    }
+}
+```
+
+### Data-Driven Testing
+
+LoginTestData provides username, password, expected success status and expected error message for each login scenario. The test consumes the external provider:
+
+```java
+@Test(dataProvider = "loginData", dataProviderClass = LoginTestData.class)
+public void verifyLogin(String username, String password,
+                        boolean expectedResult, String expectedError) {
+    // Execute login and validate the expected outcome.
+}
+```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Java 21 LTS
+- Java JDK 21
 - Apache Maven
 - Git
-- IntelliJ IDEA
-- Google Chrome, Mozilla Firefox or Microsoft Edge
-- Allure Commandline, for local report viewing
+- IntelliJ IDEA or another Java IDE
+- Google Chrome for the verified execution path
+- Firefox or Microsoft Edge for additional browser validation
 
-### Verify the Environment
+### Clone the Repository
+
+```bash
+git clone https://github.com/GauravBhardwaj4/Selenium-TestNG-Automation-Framework.git
+cd Selenium-TestNG-Automation-Framework
+```
+
+### Verify Environment
 
 ```bash
 java -version
@@ -286,201 +237,140 @@ mvn -version
 git --version
 ```
 
-### Planned Test Execution Commands
+### Run Tests
 
-Execute the test suite:
+The currently verified execution method is to import the Maven project into IntelliJ IDEA, allow dependencies to resolve, then right-click `LoginpageTest.java` and select **Run**.
+
+The standard Maven test command is:
 
 ```bash
 mvn clean test
 ```
 
-Execute smoke tests:
+Maven command-line execution should be verified against the project's Surefire configuration; the latest recorded successful run used IntelliJ TestNG.
 
-```bash
-mvn clean test -Dgroups=smoke
+### Select a Browser
+
+Currently, browser selection is controlled in `BaseTest.java`:
+
+```java
+driver = DriverFactory.createDriver("chrome");
 ```
 
-Execute regression tests:
+To validate another installed browser, temporarily replace `"chrome"` with `"firefox"` or `"edge"` and rerun the entire test class. No changes to the test methods are required. Restore Chrome as the default after validation until external configuration is implemented.
+
+Unsupported browser names throw `IllegalArgumentException`. The current factory expects lowercase browser names.
+
+### Planned Execution Options
+
+The following commands are roadmap examples, not verified capabilities yet:
 
 ```bash
+mvn clean test -Dbrowser=firefox
+mvn clean test -Dheadless=true
+mvn clean test -Dgroups=smoke
 mvn clean test -Dgroups=regression
 ```
 
-Execute tests using a specific browser:
+## 🔍 Known Limitations
 
-```bash
-mvn clean test -Dbrowser=chrome
-```
+- Chrome CDP compatibility warning: Selenium reports CDP 158 and uses the nearest supported version, 156. All five tests passed despite this warning.
+- Firefox and Edge initialization code is implemented but not yet execution-verified.
+- Browser selection and application URL are currently hardcoded.
+- Implicit waits are used; explicit synchronization is planned.
+- Parallel execution and ThreadLocal driver management are not implemented.
+- Reporting, structured logging and CI/CD are planned, not operational.
 
-Execute tests in headless mode:
+## 📊 Reporting and Diagnostics — Planned
 
-```bash
-mvn clean test -Dheadless=true
-```
+Allure is the planned reporting solution. Future integration will provide test summaries, execution duration, failure screenshots, stack traces, categorization and historical trends. Log4j2 is planned for structured logging, and TestNG listeners will support failure diagnostics.
 
-These commands will be supported after the corresponding framework components and Maven configurations are implemented.
-
-## 📊 Allure Reporting
-
-Allure Reports will be used as the primary test execution reporting solution.
-
-### Reporting Capabilities
-
-- Test execution summaries
-- Passed, failed, broken and skipped test statistics
-- Test execution duration
-- Detailed test execution steps
-- Failure screenshots
-- Error messages and stack traces
-- Feature and severity categorization
-- Execution environment information
-- Test execution timeline
-- Historical execution trends with retained report history
-
-### Planned Report Commands
-
-Generate the Allure report:
+Once Allure integration is configured, intended commands include:
 
 ```bash
 mvn allure:report
-```
-
-Generate and open the Allure report:
-
-```bash
 mvn allure:serve
 ```
 
-Alternatively, using the Allure command-line tool:
+## 🔄 CI/CD Integration — Planned
 
-```bash
-allure serve target/allure-results
-```
-
-These commands require Allure integration to be configured first.
-
-## 📝 Logging Strategy
-
-Log4j2 will be used for structured framework logging.
-
-The logging strategy will capture:
-
-- Test execution start and completion
-- Browser initialization and termination
-- Navigation events
-- Important test actions
-- Configuration information
-- Warnings and exceptions
-- Test failure diagnostics
-
-Sensitive information will not be included in framework logs.
-
-## 🔄 CI/CD Integration
-
-GitHub Actions will automate the test execution lifecycle.
-
-### Planned Pipeline
+GitHub Actions will eventually automate the following workflow:
 
 ```text
-Code Push / Pull Request
-            │
-            ▼
-    Checkout Repository
-            │
-            ▼
-      Configure Java
-            │
-            ▼
-   Resolve Maven Dependencies
-            │
-            ▼
-      Execute UI Tests
-            │
-            ▼
-   Generate Allure Reports
-            │
-            ▼
-    Upload Test Artifacts
+Push / Pull Request
+        ↓
+Checkout repository
+        ↓
+Configure Java and Maven
+        ↓
+Execute headless UI tests
+        ↓
+Generate reports
+        ↓
+Upload test artifacts
 ```
-
-### CI Artifacts
-
-- Allure HTML reports
-- Allure raw test results
-- Test failure screenshots
-- TestNG and Maven execution results
-- Framework logs
 
 ## 🔒 Test Data and Security
 
-- Use synthetic test data and dedicated test accounts.
-- Generate unique email addresses for registration tests.
-- Avoid hardcoded credentials.
-- Use simulated payment information only.
-- Store sensitive configuration outside version control.
-- Use GitHub Secrets when required.
-- Clean up accounts created during test execution.
-- Ensure tests remain independent and repeatable.
-- Exclude generated reports and build artifacts from version control.
+- Use dedicated public demo accounts and synthetic test data.
+- Current SauceDemo credentials are publicly supplied practice credentials, not production secrets.
+- Do not commit real passwords, tokens or sensitive configuration.
+- Use environment variables or GitHub Secrets for sensitive values when needed.
+- Exclude generated build artifacts, IDE files and reports from version control.
+- Avoid logging sensitive credentials in production-oriented frameworks.
 
 ## 🗺️ Development Roadmap
 
 | Phase | Milestone | Status |
 |---|---|---|
-| 01 | GitHub repository and documentation | 🔄 In Progress |
-| 02 | Java and Maven project setup | ⏳ Planned |
-| 03 | TestNG fundamentals | ⏳ Planned |
-| 04 | Selenium WebDriver fundamentals | ⏳ Planned |
-| 05 | First end-to-end automated test | ⏳ Planned |
-| 06 | Page Object Model implementation | ⏳ Planned |
-| 07 | WebDriver factory and browser management | ⏳ Planned |
-| 08 | Configuration management | ⏳ Planned |
-| 09 | Synchronization and reusable utilities | ⏳ Planned |
-| 10 | Data-driven testing and test data management | ⏳ Planned |
-| 11 | Log4j2 logging and TestNG listeners | ⏳ Planned |
-| 12 | Screenshot capture and Allure reporting | ⏳ Planned |
-| 13 | Functional test coverage expansion | ⏳ Planned |
-| 14 | Smoke and regression test suites | ⏳ Planned |
-| 15 | Cross-browser and headless execution | ⏳ Planned |
-| 16 | Parallel execution and ThreadLocal | ⏳ Planned |
-| 17 | GitHub Actions CI/CD integration | ⏳ Planned |
-| 18 | Allure report artifacts and historical trends | ⏳ Planned |
-| 19 | Framework optimization and final documentation | ⏳ Planned |
+| 01 | Repository, Java and Maven setup | Completed |
+| 02 | Selenium and TestNG fundamentals | Completed |
+| 03 | Page Object Model and PageFactory | Completed |
+| 04 | Positive and negative login tests | Completed |
+| 05 | External DataProvider | Completed |
+| 06 | BaseTest and inheritance | Completed |
+| 07 | DriverFactory and exception handling | Implemented |
+| 08 | Chrome execution | Verified |
+| 09 | Firefox and Edge execution | Pending validation |
+| 10 | Configuration management | Planned |
+| 11 | Explicit waits and reusable utilities | Planned |
+| 12 | Inventory and product automation | Planned |
+| 13 | Cart and checkout automation | Planned |
+| 14 | Smoke and regression groups | Planned |
+| 15 | Screenshots and TestNG listeners | Planned |
+| 16 | Allure reporting and structured logging | Planned |
+| 17 | Headless and thread-safe parallel execution | Planned |
+| 18 | GitHub Actions CI/CD | Planned |
+| 19 | Framework optimization and documentation | Planned |
 
 ## 📈 Success Criteria
 
-- Automation coverage of all 26 target UI scenarios.
-- Reliable and repeatable test execution.
-- Independent and maintainable test cases.
-- Reusable page objects and framework components.
-- Configurable cross-browser execution.
-- Thread-safe parallel testing.
-- Comprehensive Allure Reports.
-- Meaningful failure diagnostics.
-- Automated CI execution.
-- Clear framework documentation.
+- Reliable, repeatable and independent test execution.
+- Reusable page objects and centralized browser management.
+- Verified cross-browser execution with external configuration.
+- Meaningful authentication, inventory, cart and checkout coverage.
+- Thread-safe parallel execution and actionable failure diagnostics.
+- Automated CI execution and comprehensive reports.
+- Documentation that accurately reflects implemented and verified capabilities.
 
 ## 🚧 Project Status
 
-**Under Active Development**
-
-This framework is being developed incrementally, with each milestone focusing on a specific automation engineering concept and its practical implementation.
-
-Planned features and execution commands will be updated as their implementation is completed and verified.
+**Under Active Development** — The authentication suite and Chrome DriverFactory integration have been verified locally. Additional browser validation and framework enhancements are the next milestones.
 
 ## 👨‍💻 Author
 
-**Gaurav Bhardwaj**
+**Gaurav Bhardwaj**  
+Software Test Automation | SDET | Quality Engineering
 
-SDET | Software Test Automation | Quality Engineering
+[GitHub](https://github.com/GauravBhardwaj4) · [LinkedIn](https://www.linkedin.com/in/gauravbhardwaj4/)
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+MIT License, as stated in the original project documentation. See the repository's LICENSE file if present.
 
 ## 🙏 Acknowledgements
 
-- [Automation Exercise](https://automationexercise.com/)
+- [SauceDemo](https://www.saucedemo.com/)
 - [Selenium WebDriver](https://www.selenium.dev/)
 - [TestNG](https://testng.org/)
 - [Apache Maven](https://maven.apache.org/)
