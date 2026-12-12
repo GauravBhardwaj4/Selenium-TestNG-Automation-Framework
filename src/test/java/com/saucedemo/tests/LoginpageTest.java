@@ -1,24 +1,39 @@
 package com.saucedemo.tests;
-
+import com.saucedemo.base.BaseTest;
 import com.saucedemo.pages.LoginPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import com.saucedemo.testdata.LoginTestData;
 
-import java.time.Duration;
+public class LoginpageTest extends BaseTest{
 
-public class LoginpageTest {
+    @Test(dataProvider = "loginData", dataProviderClass = LoginTestData.class)
+    public void verifyLogin(String username, String password,
+                            boolean expectedResult, String expectedError) {
 
-    private WebDriver driver;
+        driver.get("https://www.saucedemo.com");
 
-    @BeforeMethod
-    public void setUp() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        LoginPage lp = new LoginPage(driver);
+        lp.userLogin(username, password);
+
+        if (expectedResult) {
+
+            Assert.assertTrue(lp.loginSuccess(),
+                    "Expected login to succeed");
+
+        } else {
+
+            Assert.assertTrue(lp.ErrorMessageDisplayed(),
+                    "Expected error message was not displayed");
+
+            String actualError = lp.getErrorMessage();
+
+            System.out.println("Actual Error: " + actualError);
+            System.out.println("Expected Error: " + expectedError);
+
+            Assert.assertEquals(actualError, expectedError);
+        }
+
     }
 
     @Test
@@ -31,27 +46,4 @@ public class LoginpageTest {
         System.out.println("Actual Title : " + actualTitle);
     }
 
-    @Test
-    public void loginUser(){
-        driver.get("https://www.saucedemo.com");
-        LoginPage lp = new LoginPage(driver);
-        String [] cred = lp.getCredentials();
-        lp.userLogin(cred[0],cred[1]);
-        lp.loginSuccess();
-
-
-
-
-    }
-
-
-
-
-
-    @AfterMethod
-    public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
-    }
 }
