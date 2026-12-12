@@ -34,6 +34,9 @@ public class LoginPage {
     @FindBy(xpath ="//a[@class='shopping_cart_link']")
     private WebElement cart;
 
+    @FindBy(xpath="//h3[@role='alert']")
+    private WebElement error_message;
+
     public String [] getCredentials() {
 
         String usernames = acceptedUsernames.getText();
@@ -46,9 +49,7 @@ public class LoginPage {
 
         String user = getUsernames[1];
         String pass = getUserpass[1];
-
         String[] credentials = {user, pass};
-
         return credentials;
     }
 
@@ -61,13 +62,14 @@ public class LoginPage {
         loginButton.click();
     }
 
-    public void loginSuccess(){
-        if (cart.isDisplayed()){
-            System.out.println("Login Successful");
-        }
-        else
-        {
-            System.out.println("Login Failed");
-        }
+    public boolean loginSuccess(){
+         return cart.isDisplayed();
     }
+    public String getErrorMessage(){
+        return error_message.getText();
+    }
+    public boolean ErrorMessageDisplayed(){
+        return error_message.isDisplayed();
+    }
+
 }
