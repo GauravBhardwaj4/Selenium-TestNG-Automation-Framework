@@ -13,7 +13,7 @@ public class BaseTest {
 
     @BeforeMethod
     public void setUp(){
-        driver = DriverFactory.createDriver("chrome");
+        driver = DriverFactory.createDriver("edge");
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
