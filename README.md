@@ -4,7 +4,7 @@
 ![Selenium](https://img.shields.io/badge/Selenium-4.52.0-43B02A)
 ![TestNG](https://img.shields.io/badge/TestNG-7.12.0-red)
 ![Maven](https://img.shields.io/badge/Build-Maven-C71A36)
-![Chrome Tests](https://img.shields.io/badge/Chrome_Tests-5%2F5_Passed-brightgreen)
+![Cross-browser Tests](https://img.shields.io/badge/Cross--browser_Tests-15%2F15_Passed-brightgreen)
 ![Status](https://img.shields.io/badge/Status-In_Development-yellow)
 
 ## 📖 Project Overview
@@ -47,7 +47,7 @@ The framework currently automates authentication scenarios for SauceDemo and is 
 | Selenium Manager | Browser driver management | Used by Selenium |
 | Git and GitHub | Version control | In use |
 | IntelliJ IDEA | Development environment | In use |
-| Java Properties | Configuration management | Planned |
+| Java Properties | Configuration management | In progress |
 | Allure Reports | Test reporting | Planned |
 | Log4j2 | Structured logging | Planned |
 | GitHub Actions | Continuous integration | Planned |
@@ -69,22 +69,22 @@ The framework currently automates authentication scenarios for SauceDemo and is 
 
 | ID | Scenario | Chrome | Firefox | Edge |
 |---|---|---|---|---|
-| TC01 | Verify homepage title | Passed | Pending | Pending |
-| TC02 | Login with valid credentials | Passed | Pending | Pending |
-| TC03 | Login with invalid password | Passed | Pending | Pending |
-| TC04 | Login with invalid username | Passed | Pending | Pending |
-| TC05 | Login with locked-out user | Passed | Pending | Pending |
+| TC01 | Verify homepage title | Passed | Passed | Passed |
+| TC02 | Login with valid credentials | Passed | Passed | Passed |
+| TC03 | Login with invalid password | Passed | Passed | Passed |
+| TC04 | Login with invalid username | Passed | Passed | Passed |
+| TC05 | Login with locked-out user | Passed | Passed | Passed |
 
-### Latest Verified Execution
+### Verified Cross-Browser Executions
 
-**Date:** 12 December 2026  
-**Browser:** Google Chrome  
-**Runner:** IntelliJ IDEA / TestNG
+**Execution dates:** 12–14 December 2026  
+**Browsers:** Chrome, Firefox and Edge (separate sequential runs)  
+**Runner:** IntelliJ IDEA / TestNG; `testng.xml` verified on Firefox and Edge
 
 | Metric | Result |
 |---|---:|
-| Total test invocations | 5 |
-| Passed | 5 |
+| Total test invocations | 15 |
+| Passed | 15 |
 | Failed | 0 |
 | Skipped | 0 |
 | Pass rate | 100% |
@@ -101,15 +101,15 @@ Total tests run: 5, Passes: 5, Failures: 0, Skips: 0
 ===============================================
 ```
 
-Excerpt from the latest successful run. The five invocations consist of one homepage test and four data-driven login scenarios. The pass rate represents this run, not total application coverage.
+Excerpt from the successful Chrome run. Five unique scenarios (one homepage test and four data-driven login scenarios) passed separately on each of three browsers. The aggregate 15/15 pass rate describes these local runs, not total application coverage.
 
 ### Browser Compatibility
 
 | Browser | Driver implementation | Execution status |
 |---|---|---|
 | Chrome | ChromeDriver | Verified: 5/5 passed |
-| Firefox | FirefoxDriver | Implemented; execution pending |
-| Edge | EdgeDriver | Implemented; execution pending |
+| Firefox | FirefoxDriver | Verified: 5/5 passed |
+| Edge | EdgeDriver | Verified: 5/5 passed |
 
 ## 🏗️ Framework Architecture
 
@@ -137,6 +137,7 @@ flowchart TD
 | LoginPage | Encapsulates page locators and browser interactions |
 | LoginTestData | Supplies login credentials and expected results |
 | LoginpageTest | Executes scenarios and validates actual results |
+| ConfigReader | Configuration reader scaffold; loading and integration pending |
 
 ## 📂 Current Project Structure
 
@@ -144,10 +145,14 @@ flowchart TD
 Selenium-TestNG-Automation-Framework/
 ├── src/
 │   ├── main/java/com/saucedemo/
+│   │   ├── config/
+│   │   │   └── ConfigReader.java
 │   │   ├── driver/
 │   │   │   └── DriverFactory.java
 │   │   └── pages/
 │   │       └── LoginPage.java
+│   ├── main/resources/
+│   │   └── config.properties
 │   └── test/java/com/saucedemo/
 │       ├── base/
 │       │   └── BaseTest.java
@@ -161,7 +166,7 @@ Selenium-TestNG-Automation-Framework/
 └── README.md
 ```
 
-The tree shows the core project files developed so far, rather than an exhaustive repository listing.
+The tree shows core files on the `feature` branch, including configuration scaffolding; it is not an exhaustive listing.
 
 ## 📐 Design Principles and Java Concepts
 
@@ -186,7 +191,7 @@ protected WebDriver driver;
 
 @BeforeMethod
 public void setUp() {
-    driver = DriverFactory.createDriver("chrome");
+    driver = DriverFactory.createDriver("edge");
     driver.manage().window().maximize();
     driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 }
@@ -219,8 +224,7 @@ public void verifyLogin(String username, String password,
 - Apache Maven
 - Git
 - IntelliJ IDEA or another Java IDE
-- Google Chrome for the verified execution path
-- Firefox or Microsoft Edge for additional browser validation
+- Chrome, Firefox or Microsoft Edge for the selected browser execution
 
 ### Clone the Repository
 
@@ -239,7 +243,7 @@ git --version
 
 ### Run Tests
 
-The currently verified execution method is to import the Maven project into IntelliJ IDEA, allow dependencies to resolve, then right-click `LoginpageTest.java` and select **Run**.
+The currently verified execution method is to import the Maven project into IntelliJ IDEA, allow dependencies to resolve, then right-click `testng.xml` and select **Run** (verified on Firefox and Edge). Running `LoginpageTest.java` directly is also a previously verified execution path.
 
 The standard Maven test command is:
 
@@ -254,12 +258,24 @@ Maven command-line execution should be verified against the project's Surefire c
 Currently, browser selection is controlled in `BaseTest.java`:
 
 ```java
-driver = DriverFactory.createDriver("chrome");
+driver = DriverFactory.createDriver("edge");
 ```
 
-To validate another installed browser, temporarily replace `"chrome"` with `"firefox"` or `"edge"` and rerun the entire test class. No changes to the test methods are required. Restore Chrome as the default after validation until external configuration is implemented.
+To validate another installed browser, set the argument to `"chrome"`, `"firefox"` or `"edge"` and rerun the suite. No changes to the test methods are required. The feature branch currently selects Edge; external configuration is not wired in yet.
 
 Unsupported browser names throw `IllegalArgumentException`. The current factory expects lowercase browser names.
+
+### Configuration Management — In Progress
+
+`ConfigReader.java` declares a shared `Properties` object and a static initialization block. `src/main/resources/config.properties` exists but needs its contents corrected to key-value pairs. Intended configuration:
+
+```properties
+browser=chrome
+base.url=https://www.saucedemo.com/
+implicit.wait=10
+```
+
+Remaining work: locate the classpath resource, load properties with resource closure and error handling, expose configuration accessors, integrate with BaseTest and test navigation, and verify execution. The example is intended configuration, not an operational feature yet.
 
 ### Planned Execution Options
 
@@ -275,8 +291,8 @@ mvn clean test -Dgroups=regression
 ## 🔍 Known Limitations
 
 - Chrome CDP compatibility warning: Selenium reports CDP 158 and uses the nearest supported version, 156. All five tests passed despite this warning.
-- Firefox and Edge initialization code is implemented but not yet execution-verified.
-- Browser selection and application URL are currently hardcoded.
+- Edge CDP compatibility warning: browser CDP 159 falls back to supported version 156. All five Edge tests passed. Address exact CDP compatibility before relying on CDP-specific functionality.
+- Browser selection, application URL and implicit wait are currently hardcoded; external configuration is in progress.
 - Implicit waits are used; explicit synchronization is planned.
 - Parallel execution and ThreadLocal driver management are not implemented.
 - Reporting, structured logging and CI/CD are planned, not operational.
@@ -331,8 +347,8 @@ Upload test artifacts
 | 06 | BaseTest and inheritance | Completed |
 | 07 | DriverFactory and exception handling | Implemented |
 | 08 | Chrome execution | Verified |
-| 09 | Firefox and Edge execution | Pending validation |
-| 10 | Configuration management | Planned |
+| 09 | Firefox and Edge execution | Verified |
+| 10 | Configuration management | In progress |
 | 11 | Explicit waits and reusable utilities | Planned |
 | 12 | Inventory and product automation | Planned |
 | 13 | Cart and checkout automation | Planned |
@@ -355,7 +371,7 @@ Upload test artifacts
 
 ## 🚧 Project Status
 
-**Under Active Development** — The authentication suite and Chrome DriverFactory integration have been verified locally. Additional browser validation and framework enhancements are the next milestones.
+**Under Active Development** — The homepage and authentication suite has passed all five scenarios on Chrome, Firefox and Edge (15 successful local invocations). Configuration management is the current milestone; reporting, parallel execution and CI/CD remain planned.
 
 ## 👨‍💻 Author
 
