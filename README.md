@@ -100,4 +100,3 @@ Actual Title : Swag Labs
 ===============================================
 TestSuite
 Total tests run: 5, Passes: 5, Failures: 0, Skips: 0
-===============================================
