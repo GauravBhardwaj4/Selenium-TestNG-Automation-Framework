@@ -1,11 +1,29 @@
 package com.saucedemo.config;
+
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
 public class ConfigReader {
-    private static Properties properties = new Properties();
+    private static final Properties properties = new Properties();
 
     static {
-        // Code to be executed during class initialization
+        try (InputStream input = ConfigReader.class.getClassLoader().getResourceAsStream("config.properties")) {
+            if (input == null) {
+                throw new IllegalStateException("config.properties not found on classpath");
+            }
+            properties.load(input);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load config.properties", e);
+        }
+    }
+
+    public static String get(String key) {
+        return System.getProperty(key, properties.getProperty(key));
+    }
+
+    public static String get(String key, String defaultValue) {
+        String value = System.getProperty(key, properties.getProperty(key));
+        return (value != null && !value.isBlank()) ? value : defaultValue;
     }
 }
