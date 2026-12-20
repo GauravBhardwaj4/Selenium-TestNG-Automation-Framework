@@ -5,7 +5,7 @@
 ![TestNG](https://img.shields.io/badge/TestNG-7.12.0-red)
 ![Maven](https://img.shields.io/badge/Build-Maven-C71A36)
 ![Chrome Tests](https://img.shields.io/badge/Chrome_Tests-5%2F5_Passed-brightgreen)
-![Status](https://img.shields.io/badge/Status-In_Development-yellow)
+![Status](https://img.shields.io/badge/Status-Active_Development-yellow)
 
 ## 📖 Project Overview
 
@@ -47,10 +47,11 @@ The framework currently automates authentication scenarios for SauceDemo and is 
 | Selenium Manager | Browser driver management | Used by Selenium |
 | Git and GitHub | Version control | In use |
 | IntelliJ IDEA | Development environment | In use |
-| Java Properties | Configuration management | Planned |
-| Allure Reports | Test reporting | Planned |
+| Java Properties (`ConfigReader` + `config.properties`) | Configuration management & JVM overrides | Implemented |
+| `ScreenshotUtil` | Failure screenshot capture | Implemented |
+| ExtentReports / Allure Reports | Test reporting | Planned |
 | Log4j2 | Structured logging | Planned |
-| GitHub Actions | Continuous integration | Planned |
+| GitHub Actions (`.github/workflows/ci.yml`) | Continuous integration | Implemented |
 
 ## ✨ Implemented Framework Features
 
@@ -58,11 +59,12 @@ The framework currently automates authentication scenarios for SauceDemo and is 
 - PageFactory initialization and reusable login methods.
 - Positive and negative authentication tests with exact error-message assertions.
 - External TestNG DataProvider using `Object[][]`.
-- Reusable BaseTest with inherited `@BeforeMethod` and `@AfterMethod` lifecycle methods.
-- Centralized DriverFactory supporting Chrome, Firefox and Edge initialization.
-- Static factory method returning the WebDriver interface.
-- IllegalArgumentException for unsupported browser names.
-- Browser maximization, implicit wait configuration and session cleanup.
+- Reusable `BaseTest` with `ThreadLocal<WebDriver>` lifecycle and cleanup.
+- Centralized `DriverFactory` supporting Chrome, Firefox and Edge initialization with headless (`-Dheadless=true`) and Linux CI sandbox flags.
+- Static factory method returning the `WebDriver` interface.
+- `IllegalArgumentException` for unsupported browser names.
+- Externalized configuration via `ConfigReader` and `config.properties` with JVM property overrides.
+- Failure screenshot helper (`ScreenshotUtil`).
 - Independent browser initialization for each test invocation during sequential execution.
 
 ## 🧪 Test Automation Coverage
@@ -77,9 +79,9 @@ The framework currently automates authentication scenarios for SauceDemo and is 
 
 ### Latest Verified Execution
 
-**Date:** 12 December 2026  
-**Browser:** Google Chrome  
-**Runner:** IntelliJ IDEA / TestNG
+**Date:** 20 December 2026  
+**Browser:** Google Chrome (headless)  
+**Runner:** Apache Maven / Surefire & GitHub Actions
 
 | Metric | Result |
 |---|---:|
@@ -96,293 +98,6 @@ Expected Title : Swag Labs
 Actual Title : Swag Labs
 
 ===============================================
-Default Suite
+TestSuite
 Total tests run: 5, Passes: 5, Failures: 0, Skips: 0
 ===============================================
-```
-
-Excerpt from the latest successful run. The five invocations consist of one homepage test and four data-driven login scenarios. The pass rate represents this run, not total application coverage.
-
-### Browser Compatibility
-
-| Browser | Driver implementation | Execution status |
-|---|---|---|
-| Chrome | ChromeDriver | Verified: 5/5 passed |
-| Firefox | FirefoxDriver | Implemented; execution pending |
-| Edge | EdgeDriver | Implemented; execution pending |
-
-## 🏗️ Framework Architecture
-
-```mermaid
-flowchart TD
-    A[TestNG] --> B[LoginpageTest]
-    B -->|Inherits| C[BaseTest]
-    B -->|Uses| D[LoginPage]
-    B -->|Consumes| E[LoginTestData]
-    C -->|Creates driver through| F[DriverFactory]
-    F --> G[ChromeDriver]
-    F --> H[FirefoxDriver]
-    F --> I[EdgeDriver]
-    D --> J[Selenium WebDriver]
-    G --> J
-    H --> J
-    I --> J
-    J --> K[SauceDemo]
-```
-
-| Component | Responsibility |
-|---|---|
-| DriverFactory | Selects, initializes and returns the requested browser driver |
-| BaseTest | Manages browser setup, configuration and cleanup |
-| LoginPage | Encapsulates page locators and browser interactions |
-| LoginTestData | Supplies login credentials and expected results |
-| LoginpageTest | Executes scenarios and validates actual results |
-
-## 📂 Current Project Structure
-
-```text
-Selenium-TestNG-Automation-Framework/
-├── src/
-│   ├── main/
-│   │   ├── java/com/saucedemo/
-│   │   │   ├── config/
-│   │   │   │   └── ConfigReader.java
-│   │   │   ├── driver/
-│   │   │   │   └── DriverFactory.java
-│   │   │   ├── pages/
-│   │   │   │   └── LoginPage.java
-│   │   │   └── utils/
-│   │   │       └── ScreenshotUtil.java
-│   │   └── resources/
-│   │       └── config.properties
-│   └── test/
-│       ├── java/com/saucedemo/
-│       │   ├── base/
-│       │   │   └── BaseTest.java
-│       │   ├── testdata/
-│       │   │   └── LoginTestData.java
-│       │   └── tests/
-│       │       └── LoginpageTest.java
-│       └── resources/
-├── .gitignore
-├── pom.xml
-├── README.md
-└── testng.xml
-```
-
-The tree shows the core project files developed so far, rather than an exhaustive repository listing.
-
-## 📐 Design Principles and Java Concepts
-
-| Concept | Practical implementation |
-|---|---|
-| Encapsulation | Private page elements accessed through public page methods |
-| Inheritance | LoginpageTest extends BaseTest |
-| Abstraction | Page methods hide Selenium interaction details |
-| Polymorphism | WebDriver references support different browser implementations |
-| Simple factory pattern | DriverFactory centralizes browser creation |
-| DRY | Shared setup and teardown remove duplicate browser code |
-| Separation of concerns | Separate page, test, data and driver responsibilities |
-| Exception handling | Unsupported browser arguments fail explicitly |
-
-### Browser Lifecycle
-
-For each sequential test invocation, TestNG calls the inherited setup method, which obtains a driver from DriverFactory. The test uses that driver, and the inherited teardown method quits the browser session.
-
-```java
-// BaseTest.java
-protected WebDriver driver;
-
-@BeforeMethod
-public void setUp() {
-    driver = DriverFactory.createDriver("chrome");
-    driver.manage().window().maximize();
-    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-}
-
-@AfterMethod
-public void tearDown() {
-    if (driver != null) {
-        driver.quit();
-    }
-}
-```
-
-### Data-Driven Testing
-
-LoginTestData provides username, password, expected success status and expected error message for each login scenario. The test consumes the external provider:
-
-```java
-@Test(dataProvider = "loginData", dataProviderClass = LoginTestData.class)
-public void verifyLogin(String username, String password,
-                        boolean expectedResult, String expectedError) {
-    // Execute login and validate the expected outcome.
-}
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Java JDK 21
-- Apache Maven
-- Git
-- IntelliJ IDEA or another Java IDE
-- Google Chrome for the verified execution path
-- Firefox or Microsoft Edge for additional browser validation
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/GauravBhardwaj4/Selenium-TestNG-Automation-Framework.git
-cd Selenium-TestNG-Automation-Framework
-```
-
-### Verify Environment
-
-```bash
-java -version
-mvn -version
-git --version
-```
-
-### Run Tests
-
-The currently verified execution method is to import the Maven project into IntelliJ IDEA, allow dependencies to resolve, then right-click `LoginpageTest.java` and select **Run**.
-
-The standard Maven test command is:
-
-```bash
-mvn clean test
-```
-
-Maven command-line execution should be verified against the project's Surefire configuration; the latest recorded successful run used IntelliJ TestNG.
-
-### Select a Browser
-
-Currently, browser selection is controlled in `BaseTest.java`:
-
-```java
-driver = DriverFactory.createDriver("chrome");
-```
-
-To validate another installed browser, temporarily replace `"chrome"` with `"firefox"` or `"edge"` and rerun the entire test class. No changes to the test methods are required. Restore Chrome as the default after validation until external configuration is implemented.
-
-Unsupported browser names throw `IllegalArgumentException`. The current factory expects lowercase browser names.
-
-### Planned Execution Options
-
-The following commands are roadmap examples, not verified capabilities yet:
-
-```bash
-mvn clean test -Dbrowser=firefox
-mvn clean test -Dheadless=true
-mvn clean test -Dgroups=smoke
-mvn clean test -Dgroups=regression
-```
-
-## 🔍 Known Limitations
-
-- Chrome CDP compatibility warning: Selenium reports CDP 158 and uses the nearest supported version, 156. All five tests passed despite this warning.
-- Firefox and Edge initialization code is implemented but not yet execution-verified.
-- Browser selection and application URL are currently hardcoded.
-- Implicit waits are used; explicit synchronization is planned.
-- Parallel execution and ThreadLocal driver management are not implemented.
-- Reporting, structured logging and CI/CD are planned, not operational.
-
-## 📊 Reporting and Diagnostics — Planned
-
-Allure is the planned reporting solution. Future integration will provide test summaries, execution duration, failure screenshots, stack traces, categorization and historical trends. Log4j2 is planned for structured logging, and TestNG listeners will support failure diagnostics.
-
-Once Allure integration is configured, intended commands include:
-
-```bash
-mvn allure:report
-mvn allure:serve
-```
-
-## 🔄 CI/CD Integration — Planned
-
-GitHub Actions will eventually automate the following workflow:
-
-```text
-Push / Pull Request
-        ↓
-Checkout repository
-        ↓
-Configure Java and Maven
-        ↓
-Execute headless UI tests
-        ↓
-Generate reports
-        ↓
-Upload test artifacts
-```
-
-## 🔒 Test Data and Security
-
-- Use dedicated public demo accounts and synthetic test data.
-- Current SauceDemo credentials are publicly supplied practice credentials, not production secrets.
-- Do not commit real passwords, tokens or sensitive configuration.
-- Use environment variables or GitHub Secrets for sensitive values when needed.
-- Exclude generated build artifacts, IDE files and reports from version control.
-- Avoid logging sensitive credentials in production-oriented frameworks.
-
-## 🗺️ Development Roadmap
-
-| Phase | Milestone | Status |
-|---|---|---|
-| 01 | Repository, Java and Maven setup | Completed |
-| 02 | Selenium and TestNG fundamentals | Completed |
-| 03 | Page Object Model and PageFactory | Completed |
-| 04 | Positive and negative login tests | Completed |
-| 05 | External DataProvider | Completed |
-| 06 | BaseTest and inheritance | Completed |
-| 07 | DriverFactory and exception handling | Implemented |
-| 08 | Chrome execution | Verified |
-| 09 | Firefox and Edge execution | Pending validation |
-| 10 | Configuration management | Planned |
-| 11 | Explicit waits and reusable utilities | Planned |
-| 12 | Inventory and product automation | Planned |
-| 13 | Cart and checkout automation | Planned |
-| 14 | Smoke and regression groups | Planned |
-| 15 | Screenshots and TestNG listeners | Planned |
-| 16 | Allure reporting and structured logging | Planned |
-| 17 | Headless and thread-safe parallel execution | Planned |
-| 18 | GitHub Actions CI/CD | Planned |
-| 19 | Framework optimization and documentation | Planned |
-
-## 📈 Success Criteria
-
-- Reliable, repeatable and independent test execution.
-- Reusable page objects and centralized browser management.
-- Verified cross-browser execution with external configuration.
-- Meaningful authentication, inventory, cart and checkout coverage.
-- Thread-safe parallel execution and actionable failure diagnostics.
-- Automated CI execution and comprehensive reports.
-- Documentation that accurately reflects implemented and verified capabilities.
-
-## 🚧 Project Status
-
-**Under Active Development** — The authentication suite and Chrome DriverFactory integration have been verified locally. Additional browser validation and framework enhancements are the next milestones.
-
-## 👨‍💻 Author
-
-**Gaurav Bhardwaj**  
-Software Test Automation | SDET | Quality Engineering
-
-[GitHub](https://github.com/GauravBhardwaj4) · [LinkedIn](https://www.linkedin.com/in/gauravbhardwaj4/)
-
-## 📄 License
-
-MIT License, as stated in the original project documentation. See the repository's LICENSE file if present.
-
-## 🙏 Acknowledgements
-
-- [SauceDemo](https://www.saucedemo.com/)
-- [Selenium WebDriver](https://www.selenium.dev/)
-- [TestNG](https://testng.org/)
-- [Apache Maven](https://maven.apache.org/)
-- [Allure Report](https://allurereport.org/)
-- [Apache Log4j](https://logging.apache.org/log4j/2.x/)
-- [GitHub Actions](https://github.com/features/actions)
