@@ -71,11 +71,11 @@ The framework currently automates authentication scenarios for SauceDemo and is 
 
 | ID | Scenario | Chrome | Firefox | Edge |
 |---|---|---|---|---|
-| TC01 | Verify homepage title | Passed | Pending | Pending |
-| TC02 | Login with valid credentials | Passed | Pending | Pending |
-| TC03 | Login with invalid password | Passed | Pending | Pending |
-| TC04 | Login with invalid username | Passed | Pending | Pending |
-| TC05 | Login with locked-out user | Passed | Pending | Pending |
+| TC01 | Verify homepage title | Passed | Passed | Passed |
+| TC02 | Login with valid credentials | Passed | Passed | Passed |
+| TC03 | Login with invalid password | Passed | Passed | Passed |
+| TC04 | Login with invalid username | Passed | Passed | Passed |
+| TC05 | Login with locked-out user | Passed | Passed | Passed |
 
 ### Latest Verified Execution
 
