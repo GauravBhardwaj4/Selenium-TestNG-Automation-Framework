@@ -1,28 +1,38 @@
 package com.saucedemo.base;
 
+import com.saucedemo.config.ConfigReader;
 import com.saucedemo.driver.DriverFactory;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
-import java.time.Duration;
-
 public class BaseTest {
+
+    private static final ThreadLocal<WebDriver> driverThread = new ThreadLocal<>();
 
     protected WebDriver driver;
 
-    @BeforeMethod
-    public void setUp(){
-        driver = DriverFactory.createDriver("chrome");
-        driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+    public static WebDriver getDriver() {
+        return driverThread.get();
     }
 
-    @AfterMethod
-    public void tearDown(){
-        if (driver != null) {
-            driver.quit();
-            // Close the browser session
+    @BeforeMethod(alwaysRun = true)
+    public void setUp() {
+        String browser = ConfigReader.get("browser", "chrome");
+        WebDriver webDriver = DriverFactory.createDriver(browser);
+        driverThread.set(webDriver);
+        driver = webDriver;
+
+        driver.get(ConfigReader.get("baseUrl", "https://www.saucedemo.com"));
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        WebDriver webDriver = driverThread.get();
+        if (webDriver != null) {
+            webDriver.quit();
+            driverThread.remove();
+            driver = null;
         }
     }
 }

@@ -143,22 +143,31 @@ flowchart TD
 ```text
 Selenium-TestNG-Automation-Framework/
 ├── src/
-│   ├── main/java/com/saucedemo/
-│   │   ├── driver/
-│   │   │   └── DriverFactory.java
-│   │   └── pages/
-│   │       └── LoginPage.java
-│   └── test/java/com/saucedemo/
-│       ├── base/
-│       │   └── BaseTest.java
-│       ├── testdata/
-│       │   └── LoginTestData.java
-│       └── tests/
-│           └── LoginpageTest.java
+│   ├── main/
+│   │   ├── java/com/saucedemo/
+│   │   │   ├── config/
+│   │   │   │   └── ConfigReader.java
+│   │   │   ├── driver/
+│   │   │   │   └── DriverFactory.java
+│   │   │   ├── pages/
+│   │   │   │   └── LoginPage.java
+│   │   │   └── utils/
+│   │   │       └── ScreenshotUtil.java
+│   │   └── resources/
+│   │       └── config.properties
+│   └── test/
+│       ├── java/com/saucedemo/
+│       │   ├── base/
+│       │   │   └── BaseTest.java
+│       │   ├── testdata/
+│       │   │   └── LoginTestData.java
+│       │   └── tests/
+│       │       └── LoginpageTest.java
+│       └── resources/
 ├── .gitignore
 ├── pom.xml
-├── testng.xml
-└── README.md
+├── README.md
+└── testng.xml
 ```
 
 The tree shows the core project files developed so far, rather than an exhaustive repository listing.
